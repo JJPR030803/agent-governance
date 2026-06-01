@@ -1,0 +1,7 @@
+# List the repos this shared config syncs to.
+# Add one repo name per line (directory names under your monorepo root).
+qa-labs
+my-app
+my-api
+my-frontend
+my-db-migrations

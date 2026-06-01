@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${HOME}/projects"],
+      "_comment": "TODO: set to your monorepo root. Write is limited to qa-labs via pre-edit-protect.sh."
+    },
+    "github": {
+      "command": "gh",
+      "args": ["mcp", "serve"],
+      "_comment": "Requires gh auth. Used by /pr-review."
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://readonly_user@localhost:5432/your_db_testing"
+      ],
+      "_comment": "TODO: set to your read-only testing DB. NEVER point to production."
+    },
+    "ing-cli": {
+      "command": "ing",
+      "args": ["mcp"],
+      "_allowed_subcommands": [
+        "lab status",
+        "lab db migrate --dry-run",
+        "lab db shell --readonly"
+      ],
+      "_comment": "Destructive subcommands NOT exposed. Read-only and dry-run operations only."
+    }
+  }
+}

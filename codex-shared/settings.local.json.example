@@ -1,0 +1,15 @@
+{
+  "_comment": "Copia este archivo a settings.local.json (nunca lo commitees). Agrega atajos personales. NUNCA elimines reglas deny del settings.json canónico.",
+  "permissions": {
+    "allow": [
+      "Bash(go test:*)",
+      "Bash(go build:*)",
+      "Bash(go vet:*)",
+      "Bash(go run:*)",
+      "Bash(php artisan:*)",
+      "Bash(npm run:*)",
+      "Bash(pnpm:*)",
+      "Bash(composer:*)"
+    ]
+  }
+}

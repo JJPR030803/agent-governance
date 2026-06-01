@@ -1,0 +1,81 @@
+{
+  "_comment": "Edits to this file require lint script PASS. Never remove deny rules.",
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Bash(gh:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git branch:*)",
+      "Bash(git stash list:*)",
+      "Bash(rg:*)",
+      "Bash(fd:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(wc:*)",
+      "Bash(find:*)",
+      "Bash(make lint-claude:*)",
+      "Bash(make sync-claude:*)"
+    ],
+    "deny": [
+      "Edit(**)",
+      "Write(**)",
+      "Bash(rm -rf:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push * main:*)",
+      "Bash(psql * -c *DROP*)",
+      "Bash(psql * -c *DELETE*)",
+      "Bash(curl *api.openai.com*)",
+      "Bash(curl *deepseek*)",
+      "Bash(curl *truora*)",
+      "Bash(curl *nubarium*)",
+      "Bash(curl *yaydoo*)",
+      "Bash(curl *psicoweb*)",
+      "Read(.env*)",
+      "Read(**/.env*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".codex-shared/hooks/pre-edit-protect.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".codex-shared/hooks/pre-bash-deny.sh"
+          },
+          {
+            "type": "command",
+            "command": ".codex-shared/hooks/pre-bash-network-scope.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".codex-shared/hooks/post-arm-audit.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

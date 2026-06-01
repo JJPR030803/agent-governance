@@ -1,0 +1,11 @@
+# Private skill payloads — bring your own encrypted file
+*.gpg
+
+# Local settings override — never commit
+**/settings.local.json
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
